@@ -389,6 +389,25 @@ button.ev:hover{filter:brightness(.96)}
 .sharewrap{display:flex;flex-direction:column;gap:12px;align-items:center}
 .sharewrap .hint{color:#dfe5ef;font-size:12.5px;margin:0;text-align:center}
 .sharewrap button{color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:22px;padding:8px 22px;font-weight:600}
+.state{width:420px;max-width:calc(100vw - 32px);background:#fff;border-radius:20px;padding:30px 26px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.state .mark{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px}
+.state.ok .mark{background:#e6f6ec;color:#22a55a}
+.state.bad .mark{background:#fdecea;color:#e0362c}
+.state h2{margin:0 0 6px;font-size:20px;font-weight:800;line-height:34px}
+.state p{margin:0 0 4px;color:#555;font-size:13.5px;line-height:24px}
+.state .sum{background:#f3f6fb;border-radius:12px;padding:12px 14px;margin:14px 0 4px;text-align:right}
+.state .sum b{display:block;font-size:14.5px;color:#15202b;line-height:26px}
+.state .sum span{display:block;font-size:12.5px;color:#666;line-height:22px}
+.state .remind{justify-content:center;margin:14px 0 2px}
+.state .row2{display:flex;gap:8px;margin-top:18px}
+.state .row2>*{flex:1}
+.state .btn-danger{min-height:53px;border-radius:12px;background:#e0362c;color:#fff;font-weight:700;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px}
+.state .btn-danger:hover{filter:brightness(1.07)}
+.state .btn-sec{min-height:53px}
+.blank.err{display:flex;flex-direction:column;align-items:center;gap:8px;border-color:#f3b8b3;background:#fffafa}
+.blank.err .mark{width:64px;height:64px;border-radius:50%;background:#fdecea;color:#e0362c;display:grid;place-items:center}
+.blank.err b{font-size:16px;color:#15202b}
+.blank.err .btn-sec{margin-top:8px;display:flex;align-items:center;gap:8px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#15202b;color:#fff;border-radius:22px;padding:9px 20px;font-size:13px;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center}
 .chip.add{color:var(--green)}.chip.add svg{color:var(--green)}
 /* add-activity form */
@@ -513,7 +532,7 @@ button.ev:hover{filter:brightness(.96)}
 <div id="app" hidden>
   <aside class="side" id="side">
     <div class="brand"><span class="mark" aria-hidden="true">BBU</span><span><b>BLACKBOARD</b><em class="proto">نموذج أولي · Prototype</em><small>IT1752 · جامعة الباحة</small></span></div>
-    <div class="who"><svg class="ic" width="24" height="24"><use href="#i-user-circle"/></svg><span id="whoId" dir="ltr">443108294</span></div>
+    <div class="who"><svg class="ic" width="24" height="24"><use href="#i-user-circle"/></svg><span id="whoId">طيف الغامدي</span></div>
     <nav id="nav"></nav>
     <div class="foot">
       <button class="nav" id="logout"><svg class="ic" width="19" height="19"><use href="#i-logout"/></svg><span class="t">تسجيل الخروج</span></button>
@@ -648,6 +667,7 @@ const upcoming = () => ACTS.filter(a => !ended(a)).sort((a, b) => a.at - b.at);
 const byId = id => ACTS.find(a => a.id === id);
 
 /* ---------- shell ---------- */
+const NAME = 'طيف الغامدي';
 const $ = (s, r = document) => r.querySelector(s), main = $('#main'), layer = $('#layer');
 function toast(t){ const o = $('.toast'); if (o) o.remove(); const e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role','status'); e.textContent = t; document.body.append(e); setTimeout(() => e.remove(), 2600); }
 function renderNav(page){
@@ -745,7 +765,7 @@ const VIEW = {
     const hero = `<header class="hero"><img src="assets/hero.jpg" alt=""><button class="hmenu" data-act="menu" aria-label="القائمة">${ic('menu-2', 22)}</button>
       <div class="bell"><button data-act="pop" aria-label="تنبيهات الأنشطة" aria-expanded="${S.pop}">${ic('bell', 20)}${S.alerts.size ? `<span class="n">${ar(up.filter(a => S.alerts.has(a.id)).length)}</span>` : ''}</button>${S.pop ? popHTML() : ''}</div>
       <div class="inf"><div class="facts">${['الفصل الدراسي الأول 1448 هـ','الرقم الجامعي ' + esc(store.get('uid', '443108294')),'منتظمة','بكالوريوس'].map(t => `<span>${ic('circle-check', 15)}${t}</span>`).join('')}</div>
-        <p class="kick">الأنشطة الجامعية</p><h1>مرحبًا، <span dir="ltr">${esc(store.get('uid', '443108294'))}</span></h1>
+        <p class="kick">الأنشطة الجامعية</p><h1>مرحبًا، ${NAME}</h1>
         <p class="a">كلية علوم الحاسب وتقنية المعلومات · تخصص هندسة البرمجيات · المستوى السابع · شعبة</p>
         <p class="b">عندك ${ar(week)} أنشطة قريبة هذا الأسبوع. خلّي جرس التنبيه شغّال وما تفوّتين شي.</p>
         <div class="stats"><span><b>${ar(up.length)}</b> قادمة</span><span><b>${ar(up.filter(a => S.alerts.has(a.id)).length)}</b> تنبيه مفعّل</span><span><b>${ar(up.filter(a => a.type === 'club').length)}</b> نشاط أندية</span></div></div>
@@ -775,7 +795,7 @@ const VIEW = {
       (S.time === 'all' || (!ended(a) && (S.time === 'today' ? dayDiff(a) === 0 : dayDiff(a) <= 7))) &&
       (!q || (a.title + a.org + a.place).toLowerCase().includes(q)));
     const title = {all:'كل الأنشطة', uni:'أنشطة الجامعة', club:'الأندية الطلابية', mine:'تنبيهاتي'}[S.cat];
-    return `<div class="sec"><h2>${title}<i>${ar(list.length)}</i></h2></div><div class="acts">${list.map(VIEW.actCard).join('') || '<div class="blank">ما لقينا أنشطة تطابق اختيارك. جرّبي تغيّرين التصفية أو البحث.</div>'}</div>`;
+    return `<div class="sec"><h2>${title}<i>${ar(list.length)}</i></h2></div><div class="acts">${list.map(VIEW.actCard).join('') || `<div class="blank err" role="alert"><span class="mark">${ic('search', 30)}</span><b>ما لقينا أي نشاط</b><span>${q ? `ما فيه نشاط يطابق «${esc(S.q.trim())}»` : 'ما فيه أنشطة تطابق التصفية المختارة'}. تأكدي من الكتابة أو جرّبي تصفية ثانية.</span><button class="btn-sec" data-act="clearf">${ic('x', 17)}مسح البحث والتصفية</button></div>`}</div>`;
   }
 };
 
@@ -801,6 +821,25 @@ function openAct(id){
       ${on ? `<div class="remind"><span>نبّهيني قبل الموعد بـ</span><button class="pill-btn ${lead === 'day' ? 'on' : ''}" data-lead="day" data-id="${a.id}">يوم</button><button class="pill-btn ${lead === 'hour' ? 'on' : ''}" data-lead="hour" data-id="${a.id}">ساعة</button></div>` : ''}`}
       <div class="share"><a href="${gcal(a)}" target="_blank" rel="noopener">${ic('calendar-plus', 17)}تقويم Google</a><button data-ics="${a.id}">${ic('download', 17)}ملف ICS</button><button data-card="${a.id}">${ic('photo', 17)}صورة للمشاركة</button><button data-copy="${a.id}">${ic('share', 17)}نسخ النص</button></div>
     </div></div>`);
+}
+function okAlert(id){ const a = byId(id); if (!a) return; const lead = S.lead[a.id] || 'day';
+  show(`<div class="state ok" role="dialog" aria-modal="true" aria-label="تم تفعيل التنبيه"><span class="mark">${ic('circle-check', 40)}</span>
+    <h2>تم تفعيل التنبيه</h2><p>بيوصلك تنبيه قبل موعد النشاط، وتلقينه في «تنبيهاتي» وفي الجرس فوق.</p>
+    <div class="sum"><b>${a.title}</b><span>${longDate(a)} • ${a.place}</span></div>
+    <div class="remind"><span>نبّهيني قبل الموعد بـ</span><button class="pill-btn ${lead === 'day' ? 'on' : ''}" data-lead="day" data-id="${a.id}" data-in-ok>يوم</button><button class="pill-btn ${lead === 'hour' ? 'on' : ''}" data-lead="hour" data-id="${a.id}" data-in-ok>ساعة</button></div>
+    <div class="row2"><button class="btn-main" data-close autofocus>تمام</button><button class="btn-sec" data-alert="${a.id}" data-undo>تراجع</button></div></div>`);
+}
+function okAdded(a){
+  show(`<div class="state ok" role="dialog" aria-modal="true" aria-label="تمت إضافة النشاط"><span class="mark">${ic('circle-check', 40)}</span>
+    <h2>تمت إضافة النشاط</h2><p>صار النشاط ظاهر في قائمة الأنشطة الجامعية وعلى مقياس القرب.</p>
+    <div class="sum"><b>${esc(a.title)}</b><span>${longDate(a)} • ${esc(a.place)}</span></div>
+    <div class="row2"><button class="btn-main" data-open="${a.id}" autofocus>عرض النشاط</button><button class="btn-sec" data-act="add">إضافة نشاط آخر</button></div></div>`);
+}
+function confirmDel(id){ const a = byId(id); if (!a) return;
+  show(`<div class="state bad" role="alertdialog" aria-modal="true" aria-label="تأكيد حذف النشاط"><span class="mark">${ic('trash', 36)}</span>
+    <h2>تحذفين هذا النشاط؟</h2><p>بينحذف النشاط وتنبيهه نهائيًا، وما تقدرين ترجعينه.</p>
+    <div class="sum"><b>${esc(a.title)}</b><span>${longDate(a)}</span></div>
+    <div class="row2"><button class="btn-danger" data-del-yes="${a.id}">${ic('trash', 18)}نعم، احذفيه</button><button class="btn-sec" data-open="${a.id}" autofocus>لا، رجّعيني</button></div></div>`);
 }
 function openCard(id){ const a = byId(id), bar = {r:'#e0362c', a:'#f0b400', g:'#22a55a', x:'#a9a9a9'}[level(a)];
   show(`<div class="sharewrap" role="dialog" aria-modal="true" aria-label="بطاقة صورة المشاركة"><div class="sharecard" style="--bar:${bar}"><span class="k">Blackboard · الأنشطة الجامعية</span><h3>${a.title}</h3><small>الجهة المنظّمة</small><span>${a.org}</span><small>الموعد</small><span>${longDate(a)}</span><small>المكان</small><span>${a.place}</span><span class="w" style="color:${bar}">${rel(a)}</span><div class="f">نموذج أولي لمشروع جامعي — ليس الموقع الرسمي</div></div><p class="hint">خذي لقطة شاشة للبطاقة وشاركيها.</p><div style="display:flex;gap:8px"><button data-open="${a.id}">رجوع للتفاصيل</button><button data-close>إغلاق</button></div></div>`); }
@@ -844,7 +883,7 @@ function openAdd(){
       if (!at || isNaN(at)){ de.textContent = 'اختاري تاريخًا ووقتًا.'; ok = false; } else de.textContent = '';
       if (!ok) return;
       const act = {id:'u' + Date.now().toString(36), type:draft.type, icon:draft.icon, title:draft.title.trim(), org:(draft.org || '').trim() || 'جهة غير محددة', place:(draft.place || '').trim() || '—', desc:(draft.desc || '').trim() || 'نشاط مُضاف من قبل الزائرة.', at, d:at.getDate(), h:at.getHours(), m:at.getMinutes(), custom:true};
-      ACTS.push(act); saveCustom(); closeLayer(); if (S.page) draw(); toast('تمت إضافة النشاط: ' + act.title);
+      ACTS.push(act); saveCustom(); if (S.page) draw(); okAdded(act);
     }
   });
 }
@@ -880,7 +919,7 @@ function route(){
   clearInterval(S.timer); S.pop = false;
   if (!page || !signed){ $('#login').hidden = false; $('#app').hidden = true; layer.innerHTML = ''; document.title = 'Blackboard (نموذج أولي) — تسجيل الدخول'; return; }
   $('#login').hidden = true; $('#app').hidden = false; S.page = page; if (page !== 'events') S.focus = false; if (page !== 'courses' && page !== 'groups') S.cq = '';
-  $('#whoId').textContent = store.get('uid', '443108294'); document.body.classList.remove('nav-open'); renderNav(page); draw(); window.scrollTo(0, 0);
+  $('#whoId').textContent = NAME; document.body.classList.remove('nav-open'); renderNav(page); draw(); window.scrollTo(0, 0);
   document.title = 'Blackboard (نموذج أولي) — ' + PAGES.find(p => p[0] === page)[1];
   if (page === 'events' && !store.get('welcomed', false) && !S.welcomed){ S.welcomed = true; welcome(); }
 }
@@ -921,9 +960,14 @@ document.addEventListener('click', e => {
   const t = e.target, c = s => t.closest(s);
   let el;
   if ((el = c('[data-alert]'))){ e.stopPropagation(); const id = el.dataset.alert, a = byId(id);
-    if (S.alerts.has(id)){ S.alerts.delete(id); toast('تم إلغاء التنبيه'); } else { S.alerts.add(id); toast('تم تفعيل التنبيه: ' + a.title); }
-    saveAlerts(); const keep = S.last; if (S.page) draw(); if (el.hasAttribute('data-in-dlg')){ S.last = keep; openAct(id); } return; }
-  if ((el = c('[data-lead]'))){ S.lead[el.dataset.id] = el.dataset.lead; store.set('lead', S.lead); openAct(el.dataset.id); toast(el.dataset.lead === 'day' ? 'بننبّهك قبل الموعد بيوم' : 'بننبّهك قبل الموعد بساعة'); return; }
+    const turnOn = !S.alerts.has(id);
+    if (turnOn) S.alerts.add(id); else { S.alerts.delete(id); toast(el.hasAttribute('data-undo') ? 'تم التراجع — التنبيه ملغي' : 'تم إلغاء التنبيه'); }
+    saveAlerts(); const keep = S.last; if (S.page) draw();
+    if (turnOn){ if (!layer.contains(el)) S.last = el; else S.last = keep; okAlert(id); }
+    else if (el.hasAttribute('data-undo')) closeLayer();
+    else if (el.hasAttribute('data-in-dlg')){ S.last = keep; openAct(id); }
+    return; }
+  if ((el = c('[data-lead]'))){ S.lead[el.dataset.id] = el.dataset.lead; store.set('lead', S.lead); el.hasAttribute('data-in-ok') ? okAlert(el.dataset.id) : openAct(el.dataset.id); toast(el.dataset.lead === 'day' ? 'بننبّهك قبل الموعد بيوم' : 'بننبّهك قبل الموعد بساعة'); return; }
   if ((el = c('[data-info]'))){ e.preventDefault(); if (!layer.contains(el)) S.last = el; info(el.dataset.info); return; }
   if ((el = c('[data-thread]'))){ if (!layer.contains(el)) S.last = el; thread(el.dataset.thread, el.hasAttribute('data-new')); return; }
   if ((el = c('[data-works]'))){ const k = el.dataset.works; S.openW.has(k) ? S.openW.delete(k) : S.openW.add(k); draw(); return; }
@@ -932,7 +976,8 @@ document.addEventListener('click', e => {
   if ((el = c('[data-ics]'))){ copy(icsText(byId(el.dataset.ics)), 'تم نسخ محتوى ملف ICS — الصقيه في ملف واحفظيه بامتداد ‎.ics'); return; }
   if ((el = c('[data-copy]'))){ copy(plainText(byId(el.dataset.copy)), 'تم نسخ تفاصيل النشاط'); return; }
   if ((el = c('[data-card]'))){ openCard(el.dataset.card); return; }
-  if ((el = c('[data-del]'))){ const id = el.dataset.del, a = byId(id); const i = ACTS.findIndex(x => x.id === id); if (i > -1) ACTS.splice(i, 1); S.alerts.delete(id); saveAlerts(); saveCustom(); closeLayer(); if (S.page) draw(); toast('تم حذف النشاط' + (a ? ': ' + a.title : '')); return; }
+  if ((el = c('[data-del]'))){ confirmDel(el.dataset.del); return; }
+  if ((el = c('[data-del-yes]'))){ const id = el.dataset.delYes, a = byId(id); const i = ACTS.findIndex(x => x.id === id); if (i > -1) ACTS.splice(i, 1); S.alerts.delete(id); saveAlerts(); saveCustom(); closeLayer(); if (S.page) draw(); toast('تم حذف النشاط' + (a ? ': ' + a.title : '')); return; }
   if ((el = c('[data-open]'))){ if (!layer.contains(el)) S.last = el; S.pop = false; openAct(el.dataset.open); return; }
   if (t.matches('[data-close]') || c('button[data-close]')){ closeLayer(); return; }
   if ((el = c('[data-go]'))){ layer.innerHTML = ''; go(el.dataset.go); return; }
@@ -950,6 +995,7 @@ document.addEventListener('click', e => {
     else if (k === 'focus'){ S.focus = !S.focus; S.pop = false; draw(); window.scrollTo(0, 0); }
     else if (k === 'dismiss'){ S.dismissed = true; draw(); toast('تم استبعاد العنصر'); }
     else if (k === 'fold'){ el.closest('section').classList.toggle('shut'); }
+    else if (k === 'clearf'){ S.q = ''; S.cat = 'all'; S.time = 'all'; draw(); const qi = $('[data-q]'); if (qi) qi.focus(); }
     else if (k === 'add'){ S.pop = false; openAdd(); }
     else if (k === 'goals'){ S.last = el; goalsDlg(); }
     else if (k === 'reset'){ try{ Object.keys(localStorage).filter(x => x.startsWith('rewaq.')).forEach(x => localStorage.removeItem(x)); }catch(err){} location.hash = 'login'; location.reload(); }
